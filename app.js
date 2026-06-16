@@ -149,10 +149,53 @@ mv.addEventListener("progress", event => {
   }
 });
 
+function maximizeTextureSharpness() {
+  // model-viewer/three.js default texture anisotropy is 1, which makes
+  // textures look blurry at grazing angles (floors, walls). Bump every
+  // model texture to high anisotropy so the web render matches a native
+  // viewer. Defensive: no-ops if the internal scene can't be reached.
+  try {
+    const scenes = Object.getOwnPropertySymbols(mv)
+      .map(s => mv[s])
+      .filter(v => v && typeof v.traverse === "function");
+    const MAPS = [
+      "map", "normalMap", "roughnessMap", "metalnessMap",
+      "emissiveMap", "aoMap", "specularMap"
+    ];
+    let changed = false;
+    scenes.forEach(scene =>
+      scene.traverse(obj => {
+        const mat = obj.material;
+        if (!mat) return;
+        (Array.isArray(mat) ? mat : [mat]).forEach(m => {
+          MAPS.forEach(k => {
+            const tex = m[k];
+            if (tex && tex.anisotropy !== 16) {
+              tex.anisotropy = 16; // three.js clamps to the GPU max on upload
+              tex.needsUpdate = true;
+              changed = true;
+            }
+          });
+        });
+      })
+    );
+    if (changed && typeof mv.exposure === "number") {
+      // nudge exposure for one frame to force a re-render so the new
+      // filtering uploads immediately (otherwise it applies on next interaction)
+      const e = mv.exposure;
+      mv.exposure = e + 0.0001;
+      requestAnimationFrame(() => { mv.exposure = e; });
+    }
+  } catch (err) {
+    console.warn("[sharpness] skipped:", err);
+  }
+}
+
 mv.addEventListener("load", () => {
   loadingLabel.textContent = "";
   loadingFill.style.transform = "scaleX(1)";
   setTimeout(() => loadingOverlay.classList.add("hidden"), 200);
+  maximizeTextureSharpness();
 });
 
 mv.addEventListener("error", event => {
