@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#F5F0E8" />
+    <title>咱俩的屋</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      type="module"
+      src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <main id="landing" class="page landing">
+      <header class="hero">
+        <div class="eyebrow">OUR LITTLE PLACE</div>
+        <h1 class="title">咱俩的屋</h1>
+        <p class="subtitle">把熟悉的房间，随时带在身边。</p>
+      </header>
+
+      <div class="places" id="places"></div>
+
+      <p class="footnote">
+        点开任意区域即可旋转、缩放查看。<br />
+        建议 WiFi 下首次加载（每个房间约 20–25 MB）。
+      </p>
+    </main>
+
+    <section id="viewer" class="page viewer" hidden>
+      <model-viewer
+        id="mv"
+        class="mv"
+        src=""
+        camera-controls
+        touch-action="pan-y"
+        interaction-prompt="none"
+        shadow-intensity="0"
+        exposure="1"
+        environment-image="neutral"
+        loading="eager"
+        reveal="auto"
+      ></model-viewer>
+
+      <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-mark">3D</div>
+        <div class="loading-track">
+          <div class="loading-fill" id="loading-fill"></div>
+        </div>
+        <div class="loading-label" id="loading-label">加载中…</div>
+      </div>
+
+      <header class="viewer-top">
+        <button class="back-button" id="back-button" aria-label="返回">
+          ‹
+        </button>
+        <div class="viewer-title" id="viewer-title">区域</div>
+      </header>
+
+      <footer class="viewer-bottom">
+        <nav class="part-list" id="part-list"></nav>
+        <div class="instructions">
+          <span>↻ 单指旋转</span>
+          <span class="divider"></span>
+          <span>↔ 双指缩放</span>
+        </div>
+      </footer>
+    </section>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
