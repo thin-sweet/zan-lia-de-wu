@@ -5,7 +5,7 @@
 ## 技术说明
 
 - 纯静态站点，三个文件：`index.html` / `styles.css` / `app.js`
-- 3D 查看器使用 [`<model-viewer>`](https://modelviewer.dev/)（通过 unpkg CDN 加载）
+- 3D 查看器使用 [`<model-viewer>`](https://modelviewer.dev/)（自托管在 `vendor/`，不依赖外部 CDN，国内访问更稳）
 - 房间模型（`.glb`）托管在腾讯云 COS，由 `app.js` 中的 `COS_BASE` 指定，**不在本仓库内**
 
 ## 本地预览
